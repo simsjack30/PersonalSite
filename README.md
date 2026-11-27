@@ -9,6 +9,8 @@ You can visit the live site [here](https://jacksims.dev/)!
 ---
 ### How to Build It Yourself
 
+Use Node.js 26.x (recorded in `.nvmrc` and `package.json`) before installing dependencies. The repository uses `engine-strict`, so `npm install` with older Node versions will fail.
+
 1. **Clone the Repository**  
    `git clone https://github.com/simsjack30/PersonalSite.git`
 
@@ -21,6 +23,12 @@ You can visit the live site [here](https://jacksims.dev/)!
    `npm run dev`
 
 ---
+### Vercel deployment
+
+The project uses `@sveltejs/adapter-vercel` 6.x, which supports the existing SvelteKit 2 application and Node.js 26. `package.json` selects Node 26.x for Vercel builds, and `svelte.config.js` selects `nodejs26.x` for the generated server function.
+
+After pushing these changes, create a new Vercel deployment. In **Project Settings → Build and Deployment → Node.js Version**, select **26.x** as well. The package engine setting takes precedence, and already-running deployments keep their original runtime until redeployed. Use the existing `bun.lockb` lockfile when installing dependencies.
+
 ### Gallery maintenance
 
 Project content and column order live in `src/lib/projects.json`. The original screenshots remain in `static/`; the gallery serves generated WebP assets from `static/projects/`.

@@ -2,6 +2,9 @@
   "name": "turboshrimp",
   "version": "0.0.1",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
@@ -19,8 +22,8 @@
     "@playwright/test": "^1.28.1",
     "@skeletonlabs/skeleton": "2.9.2",
     "@skeletonlabs/tw-plugin": "0.4.0",
-    "@sveltejs/adapter-auto": "^3.0.0",
-    "@sveltejs/kit": "^2.0.0",
+    "@sveltejs/adapter-vercel": "^6.3.5",
+    "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^3.0.0",
     "@tailwindcss/forms": "0.5.7",
     "@tailwindcss/typography": "0.5.13",
