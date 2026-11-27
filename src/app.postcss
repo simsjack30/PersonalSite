@@ -7,14 +7,36 @@
 @font-face {
 	font-family: 'Quicksand';
 	src: url('/fonts/Quicksand.ttf');
+	font-weight: 300 700;
 	font-display: swap;
 }
 
-body {
-	background-image: none !important;
-	background: none !important;
-	background-color: white !important;
-	overflow: hidden;
-	touch-action: none;
-	overscroll-behavior: none;
+body[data-theme] {
+	margin: 0;
+	background: white;
+	color: black;
+	/* The gallery clips its own canvas; keep browser scrolling and zoom available. */
+	touch-action: pan-x pan-y pinch-zoom;
+}
+
+button,
+a {
+	-webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+	outline: 3px solid #2563eb;
+	outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-delay: 0ms !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0ms !important;
+		scroll-behavior: auto !important;
+	}
 }

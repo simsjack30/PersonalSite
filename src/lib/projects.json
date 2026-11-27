@@ -1,0 +1,165 @@
+[
+	[
+		{
+			"image": "maze2.png",
+			"title": "Boring Mazes",
+			"kind": "game",
+			"description": "Submitted to Trijam 200 with the theme 'Expect the unexpected,' this game won #1 for closest adherence to the theme and offers anything but boring mazes.",
+			"url": "https://chimefever.itch.io/very-boring-mazes",
+			"source": "",
+			"technologies": "Lua  |  Pico-8"
+		},
+		{
+			"image": "golf3.png",
+			"title": "Shotgolf",
+			"kind": "game",
+			"description": "Created for Mini Jam 117, Shotgolf won #1 for best concept. It's a fun twist on golf where you play as a shotgun.",
+			"url": "https://seltzerfish.itch.io/shotgolf",
+			"source": "",
+			"technologies": "Defold  |  Aseprite"
+		},
+		{
+			"image": "farm2.png",
+			"title": "Glory Farms",
+			"kind": "client",
+			"description": "Glory Farms is my first commercial production, designed for a wedding venue. The site will soon undergo an overhaul to enhance functionality and design.",
+			"url": "https://www.glory-farms.com/",
+			"source": "",
+			"technologies": "Svelte  |  PocketBase  |  Skeleton UI"
+		},
+		{
+			"image": "pico-peptides.png",
+			"title": "Pico Peptides",
+			"kind": "game",
+			"description": "An educational Pico-8 game that helps players study amino acids in a playful, retro format.",
+			"url": "https://chimefever.itch.io/pico-peptides",
+			"source": "",
+			"technologies": "Lua  |  Pico-8"
+		}
+	],
+	[
+		{
+			"image": "wyr3.png",
+			"title": "WYR",
+			"kind": "game",
+			"description": "My first game jam submission, created with a partner for Mini Jam 98. This roguelike shooter focuses on choosing between two options at the end of each level and ranked 2nd in enjoyment and 5th overall.",
+			"url": "https://seltzerfish.itch.io/wyr",
+			"source": "",
+			"technologies": "Godot  |  GDScript  |  Aseprite"
+		},
+		{
+			"image": "alphabet2.png",
+			"title": "Ultimate Alphabet",
+			"kind": "game",
+			"description": "A web version of Mike Wilks' book Ultimate Alphabet, where players compete on a global leaderboard to find as many items as possible in the images.",
+			"url": "https://ultimate-alphabet.vercel.app/",
+			"source": "https://github.com/simsjack30/UltimateAlphabet",
+			"technologies": "Svelte  |  PocketBase  |  shadcn-svelte"
+		},
+		{
+			"image": "d3.png",
+			"title": "D3 Portfolio",
+			"kind": "project",
+			"description": "I built this site to learn more about D3.js and to demonstrate my expertise in visual storytelling. The site features three advanced visualizations, built using the Mapbox, US Census, and Marketstack APIs.",
+			"url": "https://data-portfolio-two.vercel.app/",
+			"source": "https://github.com/simsjack30/D3_Portfolio",
+			"technologies": "Svelte  |  LayerChart  |  Svelte UX"
+		},
+		{
+			"image": "beach.png",
+			"title": "Ocean Breeze",
+			"kind": "client",
+			"description": "A commercial website built by myself and my partner at Sandpiper Studio for a Maryland beach rental property.",
+			"url": "https://oceanbreezemd.com/",
+			"source": "",
+			"technologies": "Svelte  |  Directus  |  Skeleton UI"
+		}
+	],
+	[
+		{
+			"image": "bonds.png",
+			"title": "chemical bonds",
+			"kind": "game",
+			"description": "An educational Pico-8 game about chemistry, designed to teach the periodic table in a fun and interactive way.",
+			"url": "https://chimefever.itch.io/chemical-bonds",
+			"source": "https://github.com/simsjack30/ChemicalBonds",
+			"technologies": "Lua  |  Pico-8"
+		},
+		{
+			"image": "katapult5.png",
+			"title": "Katapult",
+			"kind": "client",
+			"description": "Katapult is a commercial real estate site currently in production, built by myself and my partner at Sandpiper Studio. The site leverages Directus CMS and a custom block architecture.",
+			"url": "https://www.katapultproperties.com/",
+			"source": "",
+			"technologies": "Svelte  |  Directus  |  Skeleton UI"
+		},
+		{
+			"image": "booty.png",
+			"title": "Sandy Booty",
+			"kind": "game",
+			"description": "A Score Jam 18 submission that swept 1st place in all categories, including sound, aesthetic, and overall. I composed the original soundtrack.",
+			"url": "https://seltzerfish.itch.io/sandy-booty",
+			"source": "",
+			"technologies": "Logic Pro X  |  OP-1  |  Nord Stage 3"
+		},
+		{
+			"image": "no-workin-allowed.png",
+			"title": "No Workin' Allowed",
+			"kind": "game",
+			"description": "A GMTK Game Jam 2026 work simulator where the goal is to work as little as possible. Play games, peek around, and use \"Alt-Tab\" to keep up appearances.",
+			"url": "https://chimefever.itch.io/no-workin-allowed",
+			"source": "",
+			"technologies": "Lua  |  Picotron"
+		}
+	],
+	[
+		{
+			"image": "jack4.png",
+			"title": "jacksims.dev",
+			"kind": "project",
+			"description": "My personal website, now in its second rendition, features a sleek and smooth interface. It showcases my projects in an artistic and visually creative way.",
+			"url": "",
+			"source": "https://github.com/simsjack30/PersonalSite",
+			"technologies": "Svelte  |  Skeleton UI"
+		},
+		{
+			"image": "art2.png",
+			"title": "Brush Up",
+			"kind": "game",
+			"description": "An educational game that uses the Chicago Art Institute public API to quiz players on art history trivia.",
+			"url": "https://webhome.auburn.edu/~jos0007/project5/quiz.html",
+			"source": "https://github.com/simsjack30/BrushUp",
+			"technologies": "PHP  |  MySQL"
+		},
+		{
+			"image": "joke2.png",
+			"title": "Punchline",
+			"kind": "game",
+			"description": "Made with Godot and submitted to Ludum Dare 53, this game challenges players to navigate increasingly difficult levels as a comedian, all while telling jokes.",
+			"url": "https://chimefever.itch.io/punchline-crunchtime",
+			"source": "",
+			"technologies": "Godot  |  GDScript  | Procreate"
+		}
+	],
+	[
+		{
+			"image": "afterhours2.png",
+			"title": "After Hours",
+			"kind": "project",
+			"description": "Our team's submission to Ludem Dare 56. Play against various pet store bosses each with their own unique mechanics.",
+			"url": "https://seltzerfish.itch.io/after-hours",
+			"source": "",
+			"technologies": "Godot  |  Aseprite  |  Procreate"
+		},
+		{
+			"image": "sweet2.png",
+			"title": "Laravel Demo",
+			"kind": "project",
+			"description": "A demo site built with Laravel and Tailwind CSS to showcase my ability to build a full-stack application.",
+			"url": "https://sweetwater.jacksims.dev/",
+			"source": "",
+			"technologies": "Laravel  |  Tailwind CSS"
+		}
+	]
+]

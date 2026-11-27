@@ -1,557 +1,304 @@
 <script lang="ts">
-	import { fade, blur } from 'svelte/transition';
-	import { FontAwesomeIcon } from '@fortawesome/svelte-fontawesome';
-	import {
-		ChevronDown,
-		ChevronLeft,
-		ChevronRight,
-		ChevronUp,
-		Globe,
-		GithubIcon,
-		Eye,
-		EyeOff
-	} from 'lucide-svelte';
-
+	import { onMount } from 'svelte';
+	import TileNavigation from '$lib/TileNavigation.svelte';
+	import ProjectTile from '$lib/ProjectTile.svelte';
 	import { faGithub, faLinkedin, faItchIo } from '@fortawesome/free-brands-svg-icons';
 	import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
-	import { ProgressRadial } from '@skeletonlabs/skeleton';
+	import { columns, initialRows } from '$lib/projects';
 
-	let katapult = [
-		'katapult5.png',
-		'Katapult',
-		'client',
-		'Katapult is a commercial real estate site currently in production, built by myself and my partner at Sandpiper Studio. The site leverages Directus CMS and a custom block architecture.',
-		'https://www.katapultproperties.com/',
-		'',
-		'Svelte  |  Directus  |  Skeleton UI'
-	];
-	let glory_farms = [
-		'farm2.png',
-		'Glory Farms',
-		'client',
-		'Glory Farms is my first commercial production, designed for a wedding venue. The site will soon undergo an overhaul to enhance functionality and design.',
-		'https://www.glory-farms.com/',
-		'',
-		'Svelte  |  PocketBase  |  Skeleton UI'
-	];
-	let jack_sims = [
-		'jack4.png',
-		'jacksims.dev',
-		'project',
-		'My personal website, now in its second rendition, features a sleek and smooth interface. It showcases my projects in an artistic and visually creative way.',
-		'',
-		'https://github.com/simsjack30/PersonalSite',
-		'Svelte  |  Skeleton UI'
-	];
-	let ultimate_alphabet = [
-		'alphabet2.png',
-		'Ultimate Alphabet',
-		'game',
-		"A web version of Mike Wilks' book Ultimate Alphabet, where players compete on a global leaderboard to find as many items as possible in the images.",
-		'https://ultimate-alphabet.vercel.app/',
-		'https://github.com/simsjack30/UltimateAlphabet',
-		'Svelte  |  PocketBase  |  shadcn-svelte'
-	];
-	let chemical_bonds = [
-		'bonds.png',
-		'chemical bonds',
-		'game',
-		'An educational Pico-8 game about chemistry, designed to teach the periodic table in a fun and interactive way.',
-		'https://chimefever.itch.io/chemical-bonds',
-		'https://github.com/simsjack30/ChemicalBonds',
-		'Lua  |  Pico-8'
-	];
-	let wyr = [
-		'wyr3.png',
-		'WYR',
-		'game',
-		'My first game jam submission, created with a partner for Mini Jam 98. This roguelike shooter focuses on choosing between two options at the end of each level and ranked 2nd in enjoyment and 5th overall.',
-		'https://seltzerfish.itch.io/wyr',
-		'',
-		'Godot  |  GDScript  |  Aseprite'
-	];
-	let shotgolf = [
-		'golf3.png',
-		'Shotgolf',
-		'game',
-		"Created for Mini Jam 117, Shotgolf won #1 for best concept. It's a fun twist on golf where you play as a shotgun.",
-		'https://seltzerfish.itch.io/shotgolf',
-		'',
-		'Defold  |  Aseprite'
-	];
-	let punchline_crunchtime = [
-		'joke2.png',
-		'Punchline',
-		'game',
-		'Made with Godot and submitted to Ludum Dare 53, this game challenges players to navigate increasingly difficult levels as a comedian, all while telling jokes.',
-		'https://chimefever.itch.io/punchline-crunchtime',
-		'',
-		'Godot  |  GDScript  | Procreate'
-	];
-	let boring_mazes = [
-		'maze2.png',
-		'Boring Mazes',
-		'game',
-		"Submitted to Trijam 200 with the theme 'Expect the unexpected,' this game won #1 for closest adherence to the theme and offers anything but boring mazes.",
-		'https://chimefever.itch.io/very-boring-mazes',
-		'',
-		'Lua  |  Pico-8'
-	];
-	let sandy_booty = [
-		'booty.png',
-		'Sandy Booty',
-		'game',
-		'A Score Jam 18 submission that swept 1st place in all categories, including sound, aesthetic, and overall. I composed the original soundtrack.',
-		'https://seltzerfish.itch.io/sandy-booty',
-		'',
-		'Logic Pro X  |  OP-1  |  Nord Stage 3'
-	];
-	let d3_portfolio = [
-		'd3.png',
-		'D3 Portfolio',
-		'project',
-		'I built this site to learn more about D3.js and to demonstrate my expertise in visual storytelling. The site features three advanced visualizations, built using the Mapbox, US Census, and Marketstack APIs.',
-		'https://data-portfolio-two.vercel.app/',
-		'https://github.com/simsjack30/D3_Portfolio',
-		'Svelte  |  LayerChart  |  Svelte UX'
-	];
-	let brush_up = [
-		'art2.png',
-		'Brush Up',
-		'game',
-		'An educational game that uses the Chicago Art Institute public API to quiz players on art history trivia.',
-		'https://webhome.auburn.edu/~jos0007/project5/quiz.html',
-		'https://github.com/simsjack30/BrushUp',
-		'PHP  |  MySQL'
-	];
-	let ocean_breeze = [
-		'beach.png',
-		'Ocean Breeze',
-		'client',
-		'A commercial website built by myself and my partner at Sandpiper Studio for a Maryland beach rental property.',
-		'https://oceanbreezemd.com/',
-		'',
-		'Svelte  |  Directus  |  Skeleton UI'
-	];
-	let sweet_water = [
-		'sweet2.png',
-		'Laravel Demo',
-		'project',
-		'A demo site built with Laravel and Tailwind CSS to showcase my ability to build a full-stack application.',
-		'https://sweetwater.jacksims.dev/',
-		'',
-		'Laravel  |  Tailwind CSS'
-	];
-	let after_hours = [
-		'afterhours2.png',
-		'After Hours',
-		'project',
-		"Our team's submission to Ludem Dare 56. Play against various pet store bosses each with their own unique mechanics.",
-		'https://seltzerfish.itch.io/after-hours',
-		'',
-		'Godot  |  Aseprite  |  Procreate'
+	const socials = [
+		{ href: 'mailto:simsjack30@gmail.com', label: 'Email Jack Sims', icon: faEnvelope },
+		{ href: 'https://github.com/simsjack30', label: 'GitHub', icon: faGithub },
+		{ href: 'https://www.linkedin.com/in/1jacksims/', label: 'LinkedIn', icon: faLinkedin },
+		{ href: 'https://chimefever.itch.io/', label: 'itch.io', icon: faItchIo }
 	];
 
-	let imageArray1 = [boring_mazes, shotgolf, glory_farms];
-	let imageArray2 = [wyr, ultimate_alphabet, d3_portfolio, ocean_breeze];
-	let imageArray3 = [chemical_bonds, katapult, sandy_booty];
-	let imageArray4 = [jack_sims, brush_up, punchline_crunchtime];
-	let imageArray5 = [after_hours, sweet_water];
-
-	let totalImageArray = [imageArray1, imageArray2, imageArray3, imageArray4, imageArray5];
-
-	let projectWidth = 13;
-	const imageHeight = 17;
-	let activeProjectIndex = 1;
-	let translateXValue = projectWidth * -activeProjectIndex;
-
-	let verticalIndexes = [2, 2, 1, 0];
-	let translateYValues = verticalIndexes.map((index) => -index * imageHeight);
-
-	let lastProjectIndex = activeProjectIndex;
-	let lastVerticalIndexes = [...verticalIndexes];
-
-	function setActiveProject(index: number, event?: MouseEvent) {
-		lastProjectIndex = activeProjectIndex;
-		if (event) event.stopPropagation();
-		activeProjectIndex = index;
-		translateXValue = -index * projectWidth;
-	}
-
-	function setActiveImage(projectIndex: number, imageIndex: number, event?: MouseEvent) {
-		lastVerticalIndexes[projectIndex] = verticalIndexes[projectIndex];
-
-		if (event) event.stopPropagation();
-		verticalIndexes[projectIndex] = imageIndex;
-		translateYValues[projectIndex] = -imageIndex * imageHeight;
-	}
-
-	let loading = true;
-
-	setTimeout(() => {
-		loading = false;
-	}, 3000);
-
-	let modal = false;
-
-	function hideModal() {
-		modal = false;
-		eye = false;
-	}
-
-	function showModal() {
-		modal = !modal;
-		if (!modal) {
-			eye = false;
-		}
-	}
-
-	$: if (modal && lastProjectIndex !== activeProjectIndex) {
-		hideModal();
-		lastProjectIndex = activeProjectIndex;
-	}
-
-	$: if (!modal && lastProjectIndex !== activeProjectIndex) {
-		lastProjectIndex = activeProjectIndex;
-	}
-
-	$: if (modal && lastVerticalIndexes[activeProjectIndex] !== verticalIndexes[activeProjectIndex]) {
-		hideModal();
-		lastVerticalIndexes[activeProjectIndex] = verticalIndexes[activeProjectIndex];
-	}
-
-	$: if (
-		!modal &&
-		lastVerticalIndexes[activeProjectIndex] !== verticalIndexes[activeProjectIndex]
-	) {
-		lastVerticalIndexes[activeProjectIndex] = verticalIndexes[activeProjectIndex];
-	}
-
-	let eye = false;
-
-	import { onMount } from 'svelte';
-
-	let smallScreen = false;
-	let screenWidth = 0;
-	let screenHeight = 0;
-	let tileWidth = 0;
-
+	let activeColumn = 1;
+	let selectedRows = [...initialRows];
+	let detailsOpen = false;
+	let imageOnly = false;
+	let reducedMotion = false;
 	onMount(() => {
-		screenWidth = window.innerWidth;
-		screenHeight = window.innerHeight;
-		if (screenWidth < 384) {
-			projectWidth = 13;
-			tileWidth = screenWidth - 32;
-			smallScreen = true;
-		} else if (screenWidth < 768) {
-			projectWidth = 13;
-		} else {
-			projectWidth = 6;
-			translateXValue = projectWidth * -activeProjectIndex;
-		}
+		const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const update = () => (reducedMotion = preference.matches);
+		update();
+		preference.addEventListener('change', update);
+		return () => preference.removeEventListener('change', update);
 	});
+
+	function selectProject(column: number, row = selectedRows[column]) {
+		if (column < 0 || column >= columns.length || row < 0 || row >= columns[column].length) return;
+		activeColumn = column;
+		selectedRows[column] = row;
+		detailsOpen = false;
+		imageOnly = false;
+	}
+
+	function toggleDetails() {
+		detailsOpen = !detailsOpen;
+		imageOnly = false;
+	}
+
+	function handleKeydown(event: KeyboardEvent) {
+		if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+		const target = event.target as HTMLElement;
+		if (target.closest('input, textarea, select, [contenteditable="true"]')) return;
+		// Let the description scroll normally with the up/down keys when expanded.
+		if (detailsOpen && ['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+		switch (event.key) {
+			case 'ArrowLeft':
+				selectProject(activeColumn - 1);
+				break;
+			case 'ArrowRight':
+				selectProject(activeColumn + 1);
+				break;
+			case 'ArrowUp':
+				selectProject(activeColumn, selectedRows[activeColumn] - 1);
+				break;
+			case 'ArrowDown':
+				selectProject(activeColumn, selectedRows[activeColumn] + 1);
+				break;
+			case 'Escape':
+				detailsOpen = false;
+				imageOnly = false;
+				break;
+			default:
+				return;
+		}
+		event.preventDefault();
+	}
 </script>
 
-{#if loading}
-	<div
-		transition:blur={{ duration: 1000 }}
-		class="absolute w-full h-screen flex flex-col gap-4 justify-center items-center bg-white z-50"
-	>
-		<h1 class="text-black h1">jacksims.dev</h1>
-		<ProgressRadial meter="stroke-black" track="stroke-white" width="w-14" stroke={40} />
-	</div>
-{/if}
+<svelte:window on:keydown={handleKeydown} />
 
-<div class="absolute bottom-0 left-0 w-full pointer-events-none z-10">
-	<div class="h-20 md:h-40" style="background: linear-gradient(to top, white, transparent);"></div>
-	<div class="h-8 bg-white"></div>
-</div>
+<div class="portfolio">
+	<header class="site-header">
+		<h1>Jack Sims</h1>
+		<nav class="socials" aria-label="Social links">
+			{#each socials as social}
+				<a
+					href={social.href}
+					aria-label={social.label}
+					title={social.label}
+					target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+					rel="noopener noreferrer"
+				>
+					<svg viewBox="0 0 {social.icon.icon[0]} {social.icon.icon[1]}" aria-hidden="true">
+						{#each [social.icon.icon[4]].flat() as path}<path d={path} fill="currentColor" />{/each}
+					</svg>
+				</a>
+			{/each}
+		</nav>
+	</header>
 
-<div class="absolute top-0 left-0 w-full z-20 flex flex-col">
-	<div class="flex flex-row justify-between items-center p-4">
-		<h1 class="md:h1 h2 text-black">Jack Sims</h1>
-		<div class="flex flex-row gap-4 items-center">
-			<a href="mailto:simsjack30@gmail.com" title="simsjack30@gmail.com">
-				<button
-					class="btn btn-icon hover:scale-125 active:scale-90 hover:-rotate-12 hover:-translate-y-2"
+	<main class="gallery" aria-label="Project gallery">
+		<div class="gallery-anchor" class:expanded={detailsOpen}>
+			<!-- Stable tracks keep their motion when distant image content fades out. -->
+			{#each columns as column, columnIndex}
+				<div
+					class="preview-column"
+					class:current={columnIndex === activeColumn}
+					style="--column: {columnIndex - activeColumn}; --after: {columnIndex > activeColumn
+						? 1
+						: 0};"
 				>
-					<FontAwesomeIcon icon={faEnvelope} class="w-8 h-8 text-black" />
-				</button>
-			</a>
-			<a href="https://github.com/simsjack30" target="_blank" title="GitHub">
-				<button
-					class="btn btn-icon hover:scale-125 active:scale-90 hover:-rotate-6 hover:-translate-y-3"
-				>
-					<FontAwesomeIcon icon={faGithub} class="w-8 h-8 text-black" />
-				</button>
-			</a>
-			<a href="https://www.linkedin.com/in/1jacksims/" target="_blank" title="LinkedIn">
-				<button
-					class="btn btn-icon hover:scale-125 active:scale-90 hover:rotate-6 hover:-translate-y-3"
-				>
-					<FontAwesomeIcon icon={faLinkedin} class="w-8 h-8 text-black" />
-				</button>
-			</a>
-			<a href="https://chimefever.itch.io/" target="_blank" title="itch.io">
-				<button
-					class="btn btn-icon hover:scale-125 active:scale-90 hover:rotate-12 hover:-translate-y-2"
-				>
-					<FontAwesomeIcon icon={faItchIo} class="w-8 h-8 text-black" />
-				</button>
-			</a>
+					<div class="column-offset">
+						{#each column as project, rowIndex (project.image)}
+							<div
+								class="tile-position"
+								data-project={project.title}
+								style="--row: {rowIndex - selectedRows[columnIndex]}; --below: {columnIndex ===
+									activeColumn && rowIndex > selectedRows[columnIndex]
+									? 1
+									: 0};"
+							>
+								<div class="tile-offset">
+									<ProjectTile
+										{project}
+										{reducedMotion}
+										active={columnIndex === activeColumn && rowIndex === selectedRows[columnIndex]}
+										distance={Math.hypot(
+											columnIndex - activeColumn,
+											rowIndex - selectedRows[columnIndex]
+										)}
+										visible={Math.hypot(
+											columnIndex - activeColumn,
+											rowIndex - selectedRows[columnIndex]
+										) < 3}
+										expanded={columnIndex === activeColumn &&
+											rowIndex === selectedRows[columnIndex] &&
+											detailsOpen}
+										imageOnly={columnIndex === activeColumn &&
+											rowIndex === selectedRows[columnIndex] &&
+											imageOnly}
+										on:select={() => selectProject(columnIndex, rowIndex)}
+										on:toggleDetails={toggleDetails}
+										on:toggleImage={() => (imageOnly = !imageOnly)}
+									>
+										<TileNavigation
+											active={columnIndex === activeColumn &&
+												rowIndex === selectedRows[columnIndex]}
+											{reducedMotion}
+											previousColumn={columnIndex > 0}
+											nextColumn={columnIndex < columns.length - 1}
+											previousRow={rowIndex > 0}
+											nextRow={rowIndex < column.length - 1}
+											on:previousColumn={() => selectProject(columnIndex - 1)}
+											on:nextColumn={() => selectProject(columnIndex + 1)}
+											on:previousRow={() => selectProject(columnIndex, rowIndex - 1)}
+											on:nextRow={() => selectProject(columnIndex, rowIndex + 1)}
+										/>
+									</ProjectTile>
+								</div>
+							</div>
+						{/each}
+					</div>
+				</div>
+			{/each}
 		</div>
-	</div>
-</div>
-
-<div class="absolute top-0 left-0 w-full pointer-events-none z-10">
-	<div class="h-20 bg-white"></div>
-	<div
-		class="h-20 md:h-40"
-		style="background: linear-gradient(to bottom, white, transparent);"
-	></div>
-</div>
-
-<div class="fixed inset-0 overflow-hidden h-screen w-screen flex flex-col">
-	<!-- This duration and delay control horizontal smoothing -->
-	<!-- Also controls how far it is shifted right (left relatively) using the translateXValue -->
-	<div
-		class="relative h-full w-full transition-transform duration-500 delay-200"
-		style="transform: translateX({translateXValue}rem);"
-	>
-		<div class="absolute md:top-1/3 top-[20%] left-4 md:left-1/4">
-			<div class="flex flex-row gap-4 items-start">
-				{#each totalImageArray as imageArray, projectIndex}
-					<button
-						class="{activeProjectIndex === projectIndex
-							? 'w-96'
-							: 'w-48'} transition-all duration-500 block cursor-default"
-						on:click={(event) => {
-							setActiveProject(projectIndex, event);
-						}}
-					>
-						<div
-							class="flex flex-col transition-transform duration-500 gap-4 delay-200"
-							style="transform:translateY({translateYValues[projectIndex]}rem)"
-						>
-							{#each imageArray as image, imageIndex}
-								<button
-									on:click={() => {
-										setActiveImage(projectIndex, imageIndex);
-									}}
-									class="h-64 w-48 relative {verticalIndexes[projectIndex] === imageIndex &&
-									activeProjectIndex === projectIndex
-										? 'active'
-										: 'xl:grayscale inactive'} transition-all duration-500 {modal &&
-									verticalIndexes[projectIndex] === imageIndex &&
-									activeProjectIndex === projectIndex
-										? 'modalClass'
-										: 'h-64'}"
-									style={smallScreen &&
-									verticalIndexes[projectIndex] === imageIndex &&
-									activeProjectIndex === projectIndex
-										? `width: ${tileWidth}px;`
-										: ''}
-								>
-									<img class="w-full h-full object-cover rounded-lg" src={image[0]} alt="Project" />
-
-									{#if verticalIndexes[projectIndex] === imageIndex && activeProjectIndex === projectIndex}
-										<div
-											in:fade={{ duration: 400, delay: 200 }}
-											out:fade={{ duration: 100 }}
-											class="absolute inset-0 flex flex-col justify-center items-center text-white rounded-lg"
-										>
-											<div
-												class=" bg-black w-full h-full inset-0 bg-opacity-30 transition-opacity absolute rounded-lg {eye
-													? 'opacity-0'
-													: 'opacity-80'}"
-											></div>
-											<!-- <Tile /> -->
-
-											{#if modal}
-												<div
-													in:fade={{ duration: 300 }}
-													out:fade={{ duration: 200 }}
-													class="{eye
-														? 'opacity-0'
-														: 'opacity-80'} absolute w-full h-full top-0 pointer-events-none rounded-lg bg-gradient-to-b from-black to-transparent transition-opacity duration-500"
-												></div>
-												<div class="z-50" in:fade={{ duration: 300 }} out:fade={{ duration: 200 }}>
-													<div
-														class="hidden md:flex absolute bottom-full right-0 max-w-44 pb-2 rounded-lg text-black"
-													>
-														<div class="flex flex-col items-end text-right break-words">
-															<span class="h3">
-																{image[1]}
-															</span>
-														</div>
-													</div>
-
-													{#if !eye}
-														<div
-															transition:fade={{ duration: 300 }}
-															class="text-white z-50 pointer-events-none"
-														>
-															<h4 class="absolute top-0 left-0 h5 text-start m-6">
-																{image[3]}
-															</h4>
-														</div>
-													{/if}
-													<div class="flex flex-row absolute bottom-0 right-0 m-3 gap-3">
-														{#if !eye && image[4]}
-															<button transition:fade={{ duration: 300 }}>
-																<a href={image[4]} target="_blank">
-																	<Globe
-																		class="w-10 h-10 text-black bg-white p-2 rounded-full hover:scale-110 transition-transform active:scale-75"
-																	/>
-																</a>
-															</button>
-														{/if}
-														{#if !eye && image[5]}
-															<button transition:fade={{ duration: 300 }}>
-																<a href={image[5]} target="_blank">
-																	<GithubIcon
-																		class="w-10 h-10 text-black bg-white p-2 rounded-full hover:scale-110 transition-transform active:scale-75"
-																	/>
-																</a>
-															</button>
-														{/if}
-
-														<button
-															on:click={() => {
-																eye = !eye;
-															}}
-														>
-															{#if eye}
-																<EyeOff
-																	class=" w-10 h-10 text-black bg-white p-2 rounded-full hover:scale-110 transition-transform active:scale-75"
-																/>
-															{:else}
-																<Eye
-																	class=" w-10 h-10 text-black bg-white p-2 rounded-full hover:scale-110 transition-transform active:scale-75"
-																/>
-															{/if}
-														</button>
-														<button on:click={showModal}>
-															<ChevronUp
-																class="w-10 h-10 text-black bg-white p-2 rounded-full hover:scale-110 transition-transform active:scale-75"
-															/>
-														</button>
-													</div>
-												</div>
-											{:else}
-												<div
-													in:fade={{ duration: 300, delay: 100 }}
-													out:fade={{ duration: 200 }}
-													class="opacity-80 absolute w-full h-full pointer-events-none rounded-lg bg-gradient-to-t from-black to-transparent transition-opacity duration-500"
-												></div>
-												<div
-													in:fade={{ duration: 300, delay: 100 }}
-													out:fade={{ duration: 200 }}
-													class="z-50 absolute mt-16 mx-4"
-												>
-													<div class=" pointer-events-none rounded-lg text-white h2 m-1">
-														{image[1]}
-													</div>
-													<div class="h5 whitespace-pre-wrap pointer-events-none mx-2">
-														{image[6]}
-													</div>
-													<button
-														on:click={showModal}
-														class="rounded-full bg-white p-2 mt-6 hover:scale-110 transition-transform active:scale-75"
-													>
-														<ChevronDown size="25" color="black" />
-													</button>
-												</div>
-											{/if}
-
-											{#if activeProjectIndex > 0}
-												<svg class="w-16 -rotate-90 left-[-25px] absolute" viewBox="0 0 50 12.5">
-													<path
-														d="M 0 0 C 4 0 12 0 16 8 C 19 14 31 14 34 8 C 38 0 46 0 50 0"
-														fill="#ffffff"
-													/>
-												</svg>
-												<button
-													on:click={(event) => {
-														setActiveProject(activeProjectIndex - 1, event);
-													}}
-													class="z-10 rounded-full p-1 absolute -left-5 m-2 transition-transform hover:scale-150 hover:-translate-x-1 active:scale-90"
-												>
-													<ChevronLeft size="20" color="black" />
-												</button>
-											{/if}
-											{#if activeProjectIndex < totalImageArray.length - 1}
-												<svg class="w-16 rotate-90 right-[-25px] absolute" viewBox="0 0 50 12.5">
-													<path
-														d="M 0 0 C 4 0 12 0 16 8 C 19 14 31 14 34 8 C 38 0 46 0 50 0"
-														fill="#ffffff"
-													/>
-												</svg>
-												<button
-													on:click={(event) => {
-														setActiveProject(activeProjectIndex + 1, event);
-													}}
-													class="z-10 rounded-full p-1 absolute -right-5 m-2 transition-transform hover:scale-150 hover:translate-x-1 active:scale-90"
-												>
-													<ChevronRight size="20" color="black" />
-												</button>
-											{/if}
-											{#if verticalIndexes[projectIndex] < imageArray.length - 1}
-												<svg
-													class="w-16 rotate-180 bottom-0 absolute left-[70px]"
-													viewBox="0 0 50 12.5"
-												>
-													<path
-														d="M 0 0 C 4 0 12 0 16 8 C 19 14 31 14 34 8 C 38 0 46 0 50 0"
-														fill="#ffffff"
-													/>
-												</svg>
-												<button
-													on:click={(event) => {
-														setActiveImage(projectIndex, verticalIndexes[projectIndex] + 1, event);
-													}}
-													class="z-10 rounded-full p-1 absolute -bottom-5 left-20 m-2 transition-transform hover:scale-150 hover:translate-y-1 active:scale-90"
-												>
-													<ChevronDown size="20" color="black" />
-												</button>
-											{/if}
-											{#if verticalIndexes[projectIndex] > 0}
-												<svg class="w-16 top-0 absolute left-[70px]" viewBox="0 0 50 12.5">
-													<path
-														d="M 0 0 C 4 0 12 0 16 8 C 19 14 31 14 34 8 C 38 0 46 0 50 0"
-														fill="#ffffff"
-													/>
-												</svg>
-												<button
-													on:click={(event) => {
-														setActiveImage(projectIndex, verticalIndexes[projectIndex] - 1, event);
-													}}
-													class="z-10 rounded-full p-1 absolute -top-5 left-20 m-2 transition-transform hover:scale-150 hover:-translate-y-1 active:scale-90"
-												>
-													<ChevronUp size="20" color="black" />
-												</button>
-											{/if}
-										</div>
-									{/if}
-								</button>
-							{/each}
-						</div>
-					</button>
-				{/each}
-			</div>
-		</div>
-	</div>
+	</main>
 </div>
 
 <style>
-	.active {
-		@apply w-96;
+	.portfolio {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		height: 100dvh;
+		min-height: 17rem;
+		font-family: 'Quicksand', sans-serif;
 	}
 
-	.inactive {
-		@apply md:hover:scale-95;
+	.site-header {
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+		padding: max(0.75rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0.75rem
+			max(1rem, env(safe-area-inset-left));
+		background: white;
 	}
-	.modalClass {
-		@apply h-96;
+
+	h1 {
+		margin: 0;
+		font-size: clamp(1.25rem, 4vw, 3rem);
+		font-weight: 600;
+		line-height: 1.2;
+	}
+	.socials {
+		display: flex;
+		gap: clamp(0rem, 1vw, 0.75rem);
+	}
+	.socials a {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.75rem;
+		transition: transform 160ms ease;
+	}
+	.socials svg {
+		width: clamp(1.4rem, 3vw, 2rem);
+		height: 2rem;
+	}
+
+	.gallery {
+		--card-width: min(
+			24rem,
+			calc(100vw - 3rem - env(safe-area-inset-left) - env(safe-area-inset-right))
+		);
+		--card-height: min(16rem, calc(100vh - 9rem));
+		--detail-height: min(24rem, calc(100vh - 7rem));
+		--preview-width: calc(var(--card-width) / 2);
+		--gap: 1rem;
+		position: relative;
+		flex: 1;
+		min-height: 0;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	@supports (height: 100dvh) {
+		.gallery {
+			--card-height: min(16rem, calc(100dvh - 9rem));
+			--detail-height: min(24rem, calc(100dvh - 7rem));
+		}
+	}
+
+	.gallery::before,
+	.gallery::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: clamp(1rem, 10vh, 6rem);
+		z-index: 3;
+		pointer-events: none;
+	}
+	.gallery::before {
+		top: 0;
+		background: linear-gradient(white, transparent);
+	}
+	.gallery::after {
+		bottom: 0;
+		background: linear-gradient(transparent, white);
+	}
+
+	.gallery-anchor {
+		position: absolute;
+		left: calc((100% - var(--card-width)) / 2);
+		top: max(1.5rem, calc((100% - var(--detail-height)) / 2));
+		width: var(--card-width);
+		--extra-height: 0px;
+	}
+	.gallery-anchor.expanded {
+		--extra-height: calc(var(--detail-height) - var(--card-height));
+	}
+
+	.preview-column {
+		position: absolute;
+		inset: 0 auto auto 0;
+		width: var(--preview-width);
+		transform: translateX(calc(var(--column) * (var(--preview-width) + var(--gap))));
+		transition: transform 500ms ease 200ms;
+	}
+	.column-offset {
+		transform: translateX(calc(var(--after) * (var(--card-width) - var(--preview-width))));
+		transition: transform 500ms ease;
+	}
+
+	.preview-column.current {
+		z-index: 2;
+	}
+	.tile-position {
+		position: absolute;
+		left: 0;
+		top: 0;
+		transform: translateY(calc(var(--row) * (var(--card-height) + var(--gap))));
+		transition: transform 500ms ease 200ms;
+	}
+	.tile-offset {
+		transform: translateY(calc(var(--below) * var(--extra-height)));
+		transition: transform 500ms ease;
+	}
+
+	.tile-position:has(.featured) {
+		z-index: 2;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.socials a:hover {
+			transform: translateY(-3px) rotate(-6deg);
+		}
+	}
+	@media (max-height: 480px) {
+		.site-header {
+			padding-top: max(0.25rem, env(safe-area-inset-top));
+			padding-bottom: 0.25rem;
+		}
+		h1 {
+			font-size: 1.5rem;
+		}
 	}
 </style>
